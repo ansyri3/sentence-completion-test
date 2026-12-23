@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>마음 문장완성검사 (SCT 42)</title>
+<meta name="description" content="6개 영역 42문항으로 천천히 나를 들여다보는 따뜻한 문장완성검사지. 잔잔한 피아노·첼로 배경음악과 마음 키워드 리포트, 결과 카드 저장까지.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="마음 문장완성검사 (SCT 42)">
+<meta property="og:title" content="마음 문장완성검사 (SCT 42)">
+<meta property="og:description" content="떠오르는 첫 마음을 문장으로 채우며 나를 만나는 시간. 6개 영역 42문항 · 배경음악 · 마음 리포트.">
+<meta property="og:url" content="https://ansyri3.github.io/sentence-completion-test/">
+<meta property="og:image" content="https://ansyri3.github.io/sentence-completion-test/hero-sct.png">
+<meta property="og:image:secure_url" content="https://ansyri3.github.io/sentence-completion-test/hero-sct.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1152">
+<meta property="og:image:height" content="864">
+<meta property="og:image:alt" content="햇살이 비치는 창가의 열린 노트와 만년필, 찻잔과 꽃 수채화">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="마음 문장완성검사 (SCT 42)">
+<meta name="twitter:description" content="떠오르는 첫 마음을 문장으로 채우며 나를 만나는 시간. 6개 영역 42문항 · 배경음악 · 마음 리포트.">
+<meta name="twitter:image" content="https://ansyri3.github.io/sentence-completion-test/hero-sct.png">
+<meta name="twitter:image:alt" content="햇살이 비치는 창가의 열린 노트와 만년필, 찻잔과 꽃 수채화">
+<link rel="canonical" href="https://ansyri3.github.io/sentence-completion-test/">
+<style>
+  :root{
+    --bg:#FBF8F1;
+    --bg2:#F4EFE4;
+    --card:#FFFDF8;
+    --ink:#2F2A24;
+    --muted:#6E6358;
+    --soft:#94887C;
+    --line:#E6DEC9;
+    --sage:#556B49;
+    --sage-deep:#3F5235;
+    --sage-bg:#EDF2E8;
+    --peach:#C67B5C;
+    --peach-bg:#FBF0EA;
+    --gold:#B6924F;
+    --radius:18px;
+    --shadow:0 8px 28px rgba(63,52,38,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",system-ui,-apple-system,sans-serif;line-height:1.65;}
+  body{padding-bottom:calc(32px + env(safe-area-inset-bottom));overflow-x:hidden;}
+  button,textarea,input{font-family:inherit;color:inherit;}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px;}
+  @media(min-width:860px){.wrap{padding:24px 28px 60px;}}
+
+  /* Topbar */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 16px;
+    background:rgba(251,248,241,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(230,222,201,.7);
+  }
+  .topbar-inner{max-width:760px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .brand-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    background:none;border:none;padding:8px 4px;cursor:pointer;
+    font-family:"Hahmlet",serif;font-weight:700;font-size:16px;color:var(--ink);min-height:44px;
+  }
+  .top-actions{display:flex;align-items:center;gap:8px;}
+  .pill-btn{
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;
+    cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:5px;
+    transition:transform .12s,background .15s,border-color .15s;
+  }
+  .pill-btn:active{transform:scale(.97);}
+  .pill-btn.active{background:var(--sage-bg);border-color:var(--sage);color:var(--sage-deep);}
+
+  /* Hero */
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    overflow:hidden;box-shadow:var(--shadow);margin-top:8px;
+  }
+  .hero-img-btn{
+    position:relative;display:block;width:100%;padding:0;margin:0;border:none;
+    background:#EDE6D8;cursor:pointer;text-align:left;overflow:hidden;
+  }
+  .hero-img-btn img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .4s ease;}
+  .hero-img-btn:hover img,.hero-img-btn:active img{transform:scale(1.02);}
+  .hero-img-hint{
+    position:absolute;right:14px;bottom:14px;
+    background:rgba(47,42,36,.72);color:#FFFDF8;
+    font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+    backdrop-filter:blur(6px);
+  }
+  .hero-body{padding:24px 22px 26px;}
+  @media(min-width:640px){.hero-body{padding:28px 32px 32px;}}
+  h1{
+    font-family:"Hahmlet",serif;font-size:28px;line-height:1.3;margin:0 0 10px;
+    color:var(--ink);letter-spacing:-0.02em;
+  }
+  @media(min-width:640px){h1{font-size:32px;}}
+  .hero-sub{margin:0 0 18px;color:var(--muted);font-size:15.5px;line-height:1.7;}
+  .area-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+  .area-chip{
+    background:var(--bg2);color:var(--ink);border:1px solid var(--line);
+    border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;
+  }
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted);
+    padding:12px 14px;background:var(--sage-bg);border-radius:14px;margin-bottom:20px;
+  }
+  .primary-btn{
+    width:100%;min-height:52px;border:none;border-radius:15px;
+    background:var(--sage);color:#FFFDF8;font-size:16.5px;font-weight:700;
+    cursor:pointer;transition:transform .12s,background .15s;
+    box-shadow:0 6px 16px rgba(85,107,73,.22);
+  }
+  .primary-btn:hover{background:var(--sage-deep);}
+  .primary-btn:active{transform:scale(.98);}
+  .secondary-btn{
+    width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;
+    background:var(--card);color:var(--ink);font-size:15px;font-weight:600;
+    cursor:pointer;margin-top:10px;transition:transform .12s,background .15s;
+  }
+  .secondary-btn:active{transform:scale(.98);background:var(--bg2);}
+  .guide-box{
+    margin-top:18px;padding:18px 20px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);
+  }
+  .guide-box h2{font-family:"Hahmlet",serif;font-size:17px;margin:0 0 8px;}
+  .guide-box p{margin:0 0 6px;font-size:14px;color:var(--muted);}
+  .guide-box p:last-child{margin-bottom:0;}
+
+  /* Progress & Tabs */
+  .progress-wrap{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;margin-bottom:8px;}
+  .progress-head strong{color:var(--sage-deep);font-size:15px;}
+  .bar-track{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--sage),#7E9B6E);border-radius:99px;transition:width .25s ease;}
+
+  .cat-tabs{
+    display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:6px;
+    scrollbar-width:none;min-width:0;
+  }
+  .cat-tabs::-webkit-scrollbar{display:none;}
+  .cat-tab{
+    flex:0 0 auto;min-height:42px;border:1px solid var(--line);background:var(--card);
+    border-radius:12px;padding:8px 13px;font-size:13.5px;font-weight:600;color:var(--muted);
+    cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+  }
+  .cat-tab.active{background:var(--sage);border-color:var(--sage);color:#FFFDF8;}
+  .cat-tab .cnt{font-size:12px;opacity:.85;font-weight:700;}
+
+  .cat-banner{
+    background:var(--sage-bg);border:1px solid rgba(85,107,73,.18);
+    border-radius:var(--radius);padding:16px 18px;margin-bottom:16px;
+  }
+  .cat-banner h2{font-family:"Hahmlet",serif;font-size:21px;margin:0 0 4px;color:var(--sage-deep);}
+  .cat-banner p{margin:0;font-size:14px;color:var(--muted);}
+
+  /* Question Card */
+  .q-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(63,52,38,.04);
+    transition:border-color .2s;
+  }
+  .q-card.done{border-color:#B7C7AC;}
+  .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;}
+  .q-num{font-size:12.5px;font-weight:700;color:var(--sage-deep);background:var(--sage-bg);padding:3px 9px;border-radius:99px;}
+  .q-hint-btn{
+    background:none;border:none;color:var(--soft);font-size:12.5px;font-weight:600;
+    cursor:pointer;padding:4px 6px;min-height:32px;text-decoration:underline;text-underline-offset:3px;
+  }
+  .q-prompt{
+    font-family:"Hahmlet",serif;font-size:19px;line-height:1.45;margin:0 0 10px;color:var(--ink);
+  }
+  .q-hint{
+    font-size:13px;color:var(--muted);background:var(--bg2);
+    border-radius:10px;padding:8px 12px;margin:0 0 10px;display:none;
+  }
+  .q-hint.open{display:block;}
+  .q-input{
+    width:100%;min-height:76px;resize:vertical;
+    border:1px solid var(--line);background:#FFFFFF;border-radius:13px;
+    padding:12px 13px;font-size:15.5px;line-height:1.55;color:var(--ink);
+    outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .q-input:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(85,107,73,.12);}
+  .q-input::placeholder{color:#ADA194;}
+  .mood-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;}
+  .mood-label{font-size:12px;color:var(--soft);margin-right:2px;}
+  .mood-chip{
+    border:1px solid var(--line);background:var(--bg);color:var(--muted);
+    border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;
+    cursor:pointer;min-height:32px;transition:all .15s;
+  }
+  .mood-chip.selected{background:var(--peach-bg);border-color:var(--peach);color:#8C482C;}
+
+  .nav-row{display:flex;gap:10px;margin-top:18px;}
+  .nav-row button{flex:1;min-height:50px;border-radius:14px;font-size:15.5px;font-weight:700;cursor:pointer;}
+  .nav-prev{border:1px solid var(--line);background:var(--card);color:var(--ink);}
+  .nav-next{border:none;background:var(--sage);color:#FFFDF8;}
+
+  /* Result Screen */
+  .res-hero{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:24px 20px;box-shadow:var(--shadow);margin-bottom:16px;text-align:center;
+  }
+  .res-hero h2{font-family:"Hahmlet",serif;font-size:25px;margin:0 0 8px;}
+  .res-hero p{margin:0 0 18px;color:var(--muted);font-size:14.5px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .stat-box{background:var(--bg2);border-radius:14px;padding:12px 8px;}
+  .stat-box .val{font-family:"Hahmlet",serif;font-size:22px;font-weight:700;color:var(--sage-deep);display:block;}
+  .stat-box .lbl{font-size:12px;color:var(--muted);}
+
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(63,52,38,.04);
+  }
+  .panel h3{font-family:"Hahmlet",serif;font-size:18.5px;margin:0 0 12px;color:var(--ink);}
+  .dist-row{margin-bottom:11px;}
+  .dist-row:last-child{margin-bottom:0;}
+  .dist-head{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px;}
+  .dist-head span:last-child{color:var(--muted);font-weight:600;}
+
+  .kw-card{
+    background:var(--bg);border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin-bottom:9px;
+  }
+  .kw-card:last-child{margin-bottom:0;}
+  .kw-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;}
+  .kw-name{font-weight:700;font-size:14.5px;color:var(--sage-deep);}
+  .kw-score{font-size:12.5px;font-weight:700;color:var(--peach);}
+  .kw-desc{font-size:13.5px;color:var(--muted);margin:0;}
+  .kw-words{font-size:12.5px;color:var(--soft);margin-top:4px;}
+
+  .mood-bars{display:flex;flex-wrap:wrap;gap:8px;}
+  .mood-stat{
+    background:var(--peach-bg);border:1px solid rgba(198,123,92,.25);color:#7E4229;
+    border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;
+  }
+
+  .reflection-item{
+    border-top:1px solid var(--line);padding:14px 0;
+  }
+  .reflection-item:first-child{border-top:none;padding-top:2px;}
+  .ref-cat{font-size:12.5px;font-weight:700;color:var(--sage-deep);margin-bottom:4px;}
+  .ref-quote{
+    font-family:"Hahmlet",serif;font-size:15.5px;color:var(--ink);
+    background:var(--bg2);border-radius:12px;padding:10px 13px;margin:0 0 8px;
+  }
+  .ref-comment{font-size:13.5px;color:var(--muted);margin:0;}
+
+  .all-acc details{border-top:1px solid var(--line);padding:10px 0;}
+  .all-acc details:first-child{border-top:none;}
+  .all-acc summary{
+    font-weight:700;font-size:15px;cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;min-height:40px;
+  }
+  .all-acc summary::-webkit-details-marker{display:none;}
+  .ans-line{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px;}
+  .ans-line:last-child{border-bottom:none;}
+  .ans-line .q{color:var(--muted);font-size:13px;}
+  .ans-line .a{color:var(--ink);font-weight:600;margin-top:2px;}
+
+  .action-stack{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .save-msg{font-size:13px;color:var(--sage-deep);text-align:center;min-height:20px;margin-top:6px;font-weight:600;}
+
+  .danger-zone{margin-top:18px;text-align:center;}
+  .text-btn{
+    background:none;border:none;color:var(--soft);font-size:13px;cursor:pointer;
+    text-decoration:underline;padding:8px 12px;min-height:40px;
+  }
+  .confirm-box{
+    background:#FDF2EF;border:1px solid #E9B9AC;border-radius:14px;padding:14px;
+    margin-top:8px;font-size:13.5px;color:#7B3420;
+  }
+  .confirm-actions{display:flex;gap:8px;justify-content:center;margin-top:10px;}
+  .confirm-actions button{min-height:40px;padding:0 16px;border-radius:10px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;}
+  .confirm-actions .del{background:#B8432A;color:#fff;border-color:#B8432A;}
+
+  .disclaimer{
+    margin-top:20px;font-size:12.5px;color:var(--soft);text-align:center;line-height:1.6;
+  }
+  .hidden{display:none!important;}
+</style>
+</head>
+<body>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand-btn" id="home-btn" type="button">🌿 마음 문장완성검사</button>
+    <div class="top-actions">
+      <button class="pill-btn" id="music-btn" type="button">♪ 배경음악 듣기</button>
+      <button class="pill-btn" id="top-result-btn" type="button">결과 보기</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Start View -->
+  <section id="view-start">
+    <div class="hero-card">
+      <button class="hero-img-btn" id="hero-link-btn" type="button" aria-label="그림을 눌러 검사 시작하기">
+        <img src="hero-sct.png" alt="햇살이 비치는 창가의 열린 노트와 만년필, 찻잔과 꽃 수채화">
+        <span class="hero-img-hint">그림을 눌러 바로 시작 →</span>
+      </button>
+      <div class="hero-body">
+        <h1>마음 문장완성검사 (SCT 42)</h1>
+        <p class="hero-sub">
+          주어진 문장의 뒷부분을 떠오르는 첫 마음 그대로 자유롭게 이어 쓰는 자기성찰 검사지예요.<br>
+          정답은 없으니, 조용한 음악과 함께 지금의 내 마음을 편안하게 적어 보세요.
+        </p>
+        <div class="area-chips">
+          <span class="area-chip">가족·성장 (7)</span>
+          <span class="area-chip">대인관계 (7)</span>
+          <span class="area-chip">자기개념 (7)</span>
+          <span class="area-chip">감정·스트레스 (7)</span>
+          <span class="area-chip">일·배움·성취 (7)</span>
+          <span class="area-chip">미래·가치관 (7)</span>
+        </div>
+        <div class="meta-row">
+          <span>📝 총 6개 영역 · 42문항</span>
+          <span>💾 쓰는 즉시 자동 저장</span>
+          <span>🎵 피아노·첼로 배경음악</span>
+        </div>
+        <button class="primary-btn" id="start-btn" type="button">검사 시작하기</button>
+        <button class="secondary-btn hidden" id="resume-result-btn" type="button">지금까지 쓴 내용으로 결과 리포트 보기</button>
+      </div>
+    </div>
+
+    <div class="guide-box">
+      <h2>작성할 때 도움이 되는 안내</h2>
+      <p>• 너무 오래 고민하지 않고 <strong>처음 떠오른 말</strong>을 그대로 적을수록 지금의 마음이 잘 드러나요.</p>
+      <p>• 모든 문항을 한 번에 다 쓰지 않아도 돼요. 쓰고 싶은 영역부터 누르거나 쉬었다가 이어 쓸 수 있습니다.</p>
+      <p>• 검사가 끝나면 <strong>영역별 균형·마음 키워드·감정 분포·성찰 코멘트</strong>가 담긴 리포트와 저장용 그림 카드를 만들어 드려요.</p>
+    </div>
+    <p class="disclaimer">이 검사지는 자기이해와 대화·상담 참고를 위한 성찰 도구이며, 의학적·임상적 진단을 대신하지 않습니다.</p>
+  </section>
+
+  <!-- Quiz View -->
+  <section id="view-quiz" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>전체 작성 현황</span>
+        <strong id="progress-text">0 / 42 문항</strong>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progress-bar" style="width:0%"></div></div>
+    </div>
+
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <div class="cat-banner" id="cat-banner"></div>
+    <div id="question-list"></div>
+
+    <div class="nav-row">
+      <button class="nav-prev" id="prev-cat-btn" type="button">← 이전 영역</button>
+      <button class="nav-next" id="next-cat-btn" type="button">다음 영역 →</button>
+    </div>
+  </section>
+
+  <!-- Result View -->
+  <section id="view-result" class="hidden">
+    <div class="res-hero">
+      <h2>나의 마음 리포트</h2>
+      <p id="res-subtitle">작성한 문장을 바탕으로 오늘의 마음 결을 정리했어요.</p>
+      <div class="stat-grid">
+        <div class="stat-box"><span class="val" id="stat-count">0/42</span><span class="lbl">작성 문항</span></div>
+        <div class="stat-box"><span class="val" id="stat-chars">0자</span><span class="lbl">총 글자 수</span></div>
+        <div class="stat-box"><span class="val" id="stat-mood">-</span><span class="lbl">자주 고른 감정</span></div>
+      </div>
+      <div class="action-stack">
+        <button class="primary-btn" id="save-card-btn" type="button">결과 그림 카드 저장하기 (PNG)</button>
+        <button class="secondary-btn" id="copy-report-btn" type="button">결과 텍스트 전체 복사하기</button>
+        <button class="secondary-btn" id="back-to-quiz-btn" type="button">문장 이어서 쓰기 · 수정하기</button>
+      </div>
+      <div class="save-msg" id="save-msg"></div>
+      <textarea id="copy-box" readonly class="q-input hidden" style="margin-top:8px;min-height:150px;font-size:13.5px;text-align:left;user-select:text;-webkit-user-select:text;"></textarea>
+    </div>
+
+    <div class="panel">
+      <h3>영역별 작성 균형</h3>
+      <div id="cat-dist"></div>
+    </div>
+
+    <div class="panel">
+      <h3>내 문장 속 마음 키워드</h3>
+      <div id="keyword-analysis"></div>
+    </div>
+
+    <div class="panel">
+      <h3>선택한 감정 태그</h3>
+      <div id="mood-analysis" class="mood-bars"></div>
+    </div>
+
+    <div class="panel">
+      <h3>영역별 대표 문장과 성찰 질문</h3>
+      <div id="reflection-list"></div>
+    </div>
+
+    <div class="panel all-acc">
+      <h3>내가 완성한 문장 모아보기</h3>
+      <div id="all-answers"></div>
+    </div>
+
+    <div class="danger-zone">
+      <button class="text-btn" id="ask-reset-btn" type="button">작성한 내용 모두 지우고 처음부터 다시 쓰기</button>
+      <div class="confirm-box hidden" id="reset-confirm">
+        <div>저장된 모든 문장과 감정 태그가 삭제돼요. 정말 처음부터 다시 시작할까요?</div>
+        <div class="confirm-actions">
+          <button id="cancel-reset-btn" type="button">취소</button>
+          <button class="del" id="do-reset-btn" type="button">전체 삭제</button>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer">이 결과는 입력하신 문장과 키워드를 바탕으로 구성한 자기성찰 리포트이며, 전문 심리진단이 아닙니다. 깊이 나누고 싶은 이야기가 있다면 믿을 수 있는 분이나 전문가와 함께 살펴보세요.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  const CATEGORIES = [
+    {
+      id: 'family',
+      name: '가족·성장',
+      desc: '나를 길러 준 환경과 가족, 오래된 정서를 부드럽게 떠올려 봅니다.',
+      guide: '가족 이야기는 감사와 아쉬움이 함께 있을 수 있어요. 있는 그대로 적어 보세요.'
+    },
+    {
+      id: 'relation',
+      name: '대인관계',
+      desc: '사람들과 주고받는 마음, 기대와 거리감에 대해 살펴봅니다.',
+      guide: '나에게 편안한 관계와 지치게 하는 관계의 모습을 자연스럽게 떠올려 보세요.'
+    },
+    {
+      id: 'self',
+      name: '자기개념',
+      desc: '지금 내가 나를 어떻게 바라보고 아끼는지 들여다봅니다.',
+      guide: '잘하고 싶은 마음과 지금 모습 그대로의 나를 함께 적어 주면 좋아요.'
+    },
+    {
+      id: 'emotion',
+      name: '감정·스트레스',
+      desc: '마음이 흔들리거나 무거울 때 내가 반응하고 회복하는 방식을 살핍니다.',
+      guide: '불편한 감정도 나쁜 것이 아니라, 내 마음을 알려 주는 신호입니다.'
+    },
+    {
+      id: 'work',
+      name: '일·배움·성취',
+      desc: '새로운 도전, 배움, 일 속에서 내가 느끼는 힘과 보람을 기록합니다.',
+      guide: '작은 성취나 최근 배웠던 즐거웠던 순간을 떠올려 보세요.'
+    },
+    {
+      id: 'future',
+      name: '미래·가치관',
+      desc: '앞으로 걸어가고 싶은 방향과 내가 정말 소중히 여기는 것을 정리합니다.',
+      guide: '거창한 계획이 아니어도 괜찮아요. 오늘 내 마음을 설레게 하는 한 줄이면 충분합니다.'
+    }
+  ];
+
+  const QUESTIONS = [
+    // 가족·성장 (1~7)
+    {id:1, cat:'family', prompt:'나에게 어머니란', hint:'떠오르는 모습, 말투, 감정 중 하나를 편하게 이어 보세요.'},
+    {id:2, cat:'family', prompt:'나에게 아버지란', hint:'기억에 남는 장면이나 마음을 그대로 적어 보세요.'},
+    {id:3, cat:'family', prompt:'대부분의 가족들은', hint:'내가 생각하는 이상적인 가족의 모습이나 느낌을 써 보세요.'},
+    {id:4, cat:'family', prompt:'내 어린 시절을 떠올리면', hint:'따뜻했던 기억, 그리움, 또는 아쉬움이 있다면 그대로.'},
+    {id:5, cat:'family', prompt:'우리 집은 나에게', hint:'몸과 마음이 쉬어 가는 공간인지, 어떤 역할을 하는 곳인지요.'},
+    {id:6, cat:'family', prompt:'가족에게 꼭 전하고 싶은 말은', hint:'평소 말하기 쑥스러웠던 고마움이나 부탁도 좋아요.'},
+    {id:7, cat:'family', prompt:'가족과 함께할 때 나는 주로', hint:'내 모습과 역할(듣는 사람, 챙기는 사람 등)을 떠올려 보세요.'},
+    // 대인관계 (8~14)
+    {id:8, cat:'relation', prompt:'진정한 친구란', hint:'오래 곁에 두고 싶은 사람의 특징을 적어 보세요.'},
+    {id:9, cat:'relation', prompt:'처음 만나는 사람 앞에서 나는', hint:'설레는지, 조심스러운지, 먼저 말을 거는 편인지요.'},
+    {id:10, cat:'relation', prompt:'누군가에게 서운할 때 나는', hint:'바로 말하는 편인지, 혼자 삼키는 편인지 써 보세요.'},
+    {id:11, cat:'relation', prompt:'사람들은 나를 대체로', hint:'주변에서 자주 듣는 말이나 내 인상이라고 느끼는 점.'},
+    {id:12, cat:'relation', prompt:'내가 오래 기억하는 고마운 사람은', hint:'작은 친절을 베풀어 준 누군가를 떠올려 보세요.'},
+    {id:13, cat:'relation', prompt:'함께 있으면 마음이 편안한 사람은', hint:'어떤 태도나 말투를 가진 사람인지 적어 보세요.'},
+    {id:14, cat:'relation', prompt:'관계에서 내가 지키고 싶은 선은', hint:'배려하면서도 나 자신을 지키기 위해 필요한 기준.'},
+    // 자기개념 (15~21)
+    {id:15, cat:'self', prompt:'요즘 나라는 사람을 한마디로 표현하면', hint:'별명이나 계절, 물건에 빗대어 써 보셔도 재미있어요.'},
+    {id:16, cat:'self', prompt:'내가 생각하는 나의 가장 큰 장점은', hint:'사소한 습관이나 마음씨도 아주 좋은 장점이에요.'},
+    {id:17, cat:'self', prompt:'가끔 스스로 부족하다고 느끼는 점은', hint:'자책보다 솔직하게 바라보는 마음으로 적어 보세요.'},
+    {id:18, cat:'self', prompt:'거울 속 내 모습을 볼 때 나는', hint:'지금의 얼굴과 세월에 대해 드는 첫 생각.'},
+    {id:19, cat:'self', prompt:'최근 내가 스스로 자랑스러웠던 순간은', hint:'누가 알아주지 않아도 나만 아는 작은 승리도 좋아요.'},
+    {id:20, cat:'self', prompt:'조금만 바뀌었으면 하는 내 습관은', hint:'앞으로 더 편안해지기 위해 내려놓고 싶은 것.'},
+    {id:21, cat:'self', prompt:'남들은 잘 모르지만 나의 진짜 모습은', hint:'밖에서 보이는 모습과 조금 다른 내 안의 마음.'},
+    // 감정·스트레스 (22~28)
+    {id:22, cat:'emotion', prompt:'마음이 무겁고 힘들 때 나는', hint:'보통 어떻게 견디거나 풀려고 하는지 적어 보세요.'},
+    {id:23, cat:'emotion', prompt:'요즘 나를 가장 걱정되게 하는 것은', hint:'머리 한구석에 계속 맴도는 작은 고민이라도 괜찮아요.'},
+    {id:24, cat:'emotion', prompt:'화가 나거나 억울할 때 나는', hint:'내 안에서 일어나는 반응이나 표현 방식.'},
+    {id:25, cat:'emotion', prompt:'지친 나에게 가장 큰 위로가 되는 것은', hint:'따뜻한 차, 산책, 음악, 누군가의 말 등 무엇이든요.'},
+    {id:26, cat:'emotion', prompt:'혼자만의 시간이 생기면 나는', hint:'조용히 쉬고 싶은지, 무언가를 하고 싶은지 써 보세요.'},
+    {id:27, cat:'emotion', prompt:'지나고 나서 조금 아쉬운 일이 있다면', hint:'이제는 스스로를 토닥이며 놓아주고 싶은 기억.'},
+    {id:28, cat:'emotion', prompt:'내 마음이 가장 평온해지는 순간은', hint:'시간, 장소, 날씨, 냄새까지 떠올려 보시면 좋아요.'},
+    // 일·배움·성취 (29~35)
+    {id:29, cat:'work', prompt:'나에게 일이나 배움이란', hint:'생계, 보람, 만남, 성장 등 어떤 의미인지요.'},
+    {id:30, cat:'work', prompt:'무언가 뜻대로 안 되거나 실수했을 때 나는', hint:'다시 일어서는 나만의 방식이나 드는 생각.'},
+    {id:31, cat:'work', prompt:'새로운 것을 시작할 때 내 마음은', hint:'호기심이 먼저인지, 걱정이 먼저인지 솔직하게.'},
+    {id:32, cat:'work', prompt:'시간 가는 줄 모르고 몰입할 때는', hint:'요즘 내가 가장 재미있어하는 활동을 떠올려 보세요.'},
+    {id:33, cat:'work', prompt:'누군가에게 진심 어린 칭찬을 들으면', hint:'기쁘거나 쑥스럽거나 더 잘하고 싶어지는 마음.'},
+    {id:34, cat:'work', prompt:'올해나 내년 안에 꼭 해 보고 싶은 일은', hint:'작은 도전부터 오래 미뤄 둔 꿈까지 자유롭게.'},
+    {id:35, cat:'work', prompt:'내가 계속 배우고 도전하는 이유는', hint:'배움이 내 삶에 가져다주는 기쁨이나 변화.'},
+    // 미래·가치관 (36~42)
+    {id:36, cat:'future', prompt:'5년 뒤 나의 모습을 그려 보면', hint:'어디에서, 누구와, 어떤 표정으로 지내고 있을까요.'},
+    {id:37, cat:'future', prompt:'내 인생에서 절대로 포기하고 싶지 않은 가치는', hint:'건강, 자유, 정직, 사랑, 배움, 평화 등.'},
+    {id:38, cat:'future', prompt:'나이가 들어간다는 것은 나에게', hint:'두려움과 설렘, 깊어짐 등 지금 느끼는 의미.'},
+    {id:39, cat:'future', prompt:'지금 내 마음을 가장 설레게 하는 것은', hint:'생각만 해도 미소가 나는 작은 계획이나 희망.'},
+    {id:40, cat:'future', prompt:'나는 언젠가 사람들에게 이런 사람으로 기억되고 싶다', hint:'따뜻하게 남기고 싶은 나의 발자취.'},
+    {id:41, cat:'future', prompt:'다시 스무 살의 나에게 한마디 해 준다면', hint:'그때의 나에게 꼭 들려주고 싶은 다정한 조언.'},
+    {id:42, cat:'future', prompt:'지금 이 순간, 나 자신에게 해 주고 싶은 말은', hint:'오늘까지 잘 살아온 나에게 건네는 마무리 문장.'}
+  ];
+
+  const MOODS = ['따뜻함','평온','감사','설렘','다짐','고민','아쉬움'];
+
+  const KEYWORDS = [
+    {name:'온기·관계', desc:'사람 사이의 정, 공감, 함께하는 기쁨을 소중히 여기는 마음이 드러나요.', words:['함께','친구','가족','사랑','마음','따뜻','응원','대화','공감','믿음','친절','소통','배려','위로','곁에','사람']},
+    {name:'성장·배움', desc:'호기심을 잃지 않고 새로운 길에 도전하며 배워 가는 에너지가 느껴져요.', words:['배움','배우','도전','공부','성장','새로운','시작','경험','연습','발전','호기심','만들','익히','열정','노력','변화']},
+    {name:'희망·다짐', desc:'앞을 향해 스스로 방향을 잡고 나아가려는 단단한 의지가 보입니다.', words:['꿈','희망','앞으로','미래','계획','이루','해내','목표','계속','잘하','기대','설레','봄날','빛나','가능','다짐']},
+    {name:'감사·평온', desc:'일상 속 작은 행복을 알아보고 마음을 다독이는 균형감이 담겨 있어요.', words:['감사','고맙','평온','편안','행복','휴식','미소','웃음','햇살','여유','조용','자연','음악','건강','차분','만족']},
+    {name:'고민·돌봄', desc:'스스로와 주변을 세심히 살피다 보니 잠시 무거운 마음이 비칠 수 있어요.', words:['걱정','불안','힘들','지치','피곤','외로','서운','후회','아쉽','두렵','부담','부족','복잡','화나','억울','답답']},
+    {name:'자율·나다운 삶', desc:'남의 시선보다 내 목소리와 나만의 속도를 지키고 싶어 하는 힘이 있어요.', words:['나답','자유','혼자','스스로','솔직','주도','지키','선택','나만의','용기','자신','자랑','당당','편히','내것','소중']}
+  ];
+
+  const REFLECT_TIPS = {
+    family: '가족을 떠올렸을 때 가장 먼저 찾아온 감정은 따뜻함이었나요, 아니면 조금 아릿한 마음이었나요?',
+    relation: '오늘 적은 "편안한 사람"의 모습을 떠올리며, 지금 내 곁에 그런 사람이 누구인지 한 명만 불러 보세요.',
+    self: '스스로에게 조금 엄격한 말이 있었다면, 가장 아끼는 친구에게 건네듯 부드러운 말로 한 번 바꿔 써 보세요.',
+    emotion: '내가 적은 위로의 방법 중, 이번 주 안에 10분이라도 나에게 선물해 줄 수 있는 일은 무엇일까요?',
+    work: '작은 실수보다 지금까지 해낸 시도들을 떠올려 보면, 어떤 배움이 가장 크게 남아 있나요?',
+    future: '마지막 42번 문장에 쓴 말을 오늘 하루 내 마음속 좌우명처럼 가볍게 품고 지내 보세요.'
+  };
+
+  // Safe localStorage helpers (one key per question & mood!)
+  function getAnswer(id){ try{ return localStorage.getItem('sct:q' + id) || ''; }catch(e){ return ''; } }
+  function setAnswer(id, val){ try{ if(val){ localStorage.setItem('sct:q' + id, val); } else { localStorage.removeItem('sct:q' + id); } }catch(e){} }
+  function getMood(id){ try{ return localStorage.getItem('sct:m' + id) || ''; }catch(e){ return ''; } }
+  function setMood(id, val){ try{ if(val){ localStorage.setItem('sct:m' + id, val); } else { localStorage.removeItem('sct:m' + id); } }catch(e){} }
+
+  // Music setup (bubble phase, volume 0.8)
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('music-btn');
+  let musicOn = true;
+  try{ musicOn = (localStorage.getItem('sct:music') || 'on') === 'on'; }catch(e){}
+  if(bgm) bgm.volume = 0.8;
+
+  function updateMusicBtn(){
+    if(!musicOn){ musicBtn.textContent = '♪ 배경음악 꺼짐'; musicBtn.classList.remove('active'); }
+    else if(bgm && !bgm.paused){ musicBtn.textContent = '♪ 배경음악 재생 중'; musicBtn.classList.add('active'); }
+    else { musicBtn.textContent = '♪ 배경음악 듣기'; musicBtn.classList.remove('active'); }
+  }
+  function tryMusic(){
+    if(!musicOn || !bgm || !bgm.paused) return;
+    bgm.volume = 0.8;
+    const p = bgm.play();
+    if(p && p.then) p.then(updateMusicBtn).catch(updateMusicBtn);
+  }
+  if(bgm){
+    bgm.addEventListener('play', updateMusicBtn);
+    bgm.addEventListener('pause', updateMusicBtn);
+  }
+  musicBtn.addEventListener('click', function(){
+    if(musicOn && bgm && bgm.paused){
+      tryMusic();
+      return;
+    }
+    musicOn = !musicOn;
+    try{ localStorage.setItem('sct:music', musicOn ? 'on' : 'off'); }catch(e){}
+    if(musicOn) tryMusic();
+    else if(bgm) bgm.pause();
+    updateMusicBtn();
+  });
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('#music-btn')) return;
+    tryMusic();
+  });
+
+  // View state
+  let currentCatIdx = 0;
+  const viewStart = document.getElementById('view-start');
+  const viewQuiz = document.getElementById('view-quiz');
+  const viewResult = document.getElementById('view-result');
+  const resumeResultBtn = document.getElementById('resume-result-btn');
+  const startBtn = document.getElementById('start-btn');
+
+  function totalAnswered(){
+    return QUESTIONS.reduce((acc, q) => acc + (getAnswer(q.id).trim() ? 1 : 0), 0);
+  }
+  function catAnswered(catId){
+    return QUESTIONS.filter(q => q.cat === catId && getAnswer(q.id).trim()).length;
+  }
+
+  function refreshStartButtons(){
+    const cnt = totalAnswered();
+    if(cnt > 0){
+      startBtn.textContent = `이어서 작성하기 (${cnt}/42 완료)`;
+      resumeResultBtn.classList.remove('hidden');
+    } else {
+      startBtn.textContent = '검사 시작하기';
+      resumeResultBtn.classList.add('hidden');
+    }
+  }
+
+  function showView(name){
+    viewStart.classList.toggle('hidden', name !== 'start');
+    viewQuiz.classList.toggle('hidden', name !== 'quiz');
+    viewResult.classList.toggle('hidden', name !== 'result');
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(name === 'start') refreshStartButtons();
+    if(name === 'quiz') renderQuiz();
+    if(name === 'result') renderResult();
+  }
+
+  function updateProgress(){
+    const cnt = totalAnswered();
+    document.getElementById('progress-text').textContent = `${cnt} / 42 문항`;
+    document.getElementById('progress-bar').style.width = `${Math.round((cnt / 42) * 100)}%`;
+    // Update tab counts
+    document.querySelectorAll('.cat-tab').forEach(btn => {
+      const cid = btn.dataset.cat;
+      const span = btn.querySelector('.cnt');
+      if(span) span.textContent = `${catAnswered(cid)}/7`;
+    });
+  }
+
+  function renderQuiz(){
+    const cat = CATEGORIES[currentCatIdx];
+    const tabsEl = document.getElementById('cat-tabs');
+    tabsEl.innerHTML = CATEGORIES.map((c, idx) =>
+      `<button type="button" class="cat-tab ${idx === currentCatIdx ? 'active' : ''}" data-cat="${c.id}" data-idx="${idx}">` +
+      `${c.name} <span class="cnt">${catAnswered(c.id)}/7</span></button>`
+    ).join('');
+    tabsEl.querySelectorAll('.cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentCatIdx = Number(btn.dataset.idx);
+        renderQuiz();
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    });
+
+    const bannerEl = document.getElementById('cat-banner');
+    bannerEl.innerHTML = `<h2>${currentCatIdx + 1}. ${cat.name}</h2><p>${cat.desc}</p>`;
+
+    const listEl = document.getElementById('question-list');
+    const items = QUESTIONS.filter(q => q.cat === cat.id);
+    listEl.innerHTML = items.map(q => {
+      const val = getAnswer(q.id);
+      const mood = getMood(q.id);
+      const doneClass = val.trim() ? 'done' : '';
+      return `
+        <article class="q-card ${doneClass}" id="qcard-${q.id}">
+          <div class="q-head">
+            <span class="q-num">문항 ${q.id}</span>
+            <button type="button" class="q-hint-btn" data-hint="${q.id}">글감 힌트 보기</button>
+          </div>
+          <p class="q-prompt">${q.prompt} ____________.</p>
+          <p class="q-hint" id="hint-${q.id}">${q.hint}</p>
+          <textarea class="q-input" data-qid="${q.id}" placeholder="떠오르는 첫 마음을 편하게 적어 보세요...">${escapeHtml(val)}</textarea>
+          <div class="mood-row">
+            <span class="mood-label">이 문장의 마음:</span>
+            ${MOODS.map(m => `<button type="button" class="mood-chip ${mood === m ? 'selected' : ''}" data-mid="${q.id}" data-mood="${m}">${m}</button>`).join('')}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.q-hint-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const el = document.getElementById('hint-' + b.dataset.hint);
+        if(el) el.classList.toggle('open');
+      });
+    });
+
+    listEl.querySelectorAll('.q-input').forEach(ta => {
+      ta.addEventListener('input', () => {
+        const qid = Number(ta.dataset.qid);
+        setAnswer(qid, ta.value);
+        const card = document.getElementById('qcard-' + qid);
+        if(card) card.classList.toggle('done', !!ta.value.trim());
+        updateProgress();
+      });
+    });
+
+    listEl.querySelectorAll('.mood-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qid = Number(btn.dataset.mid);
+        const m = btn.dataset.mood;
+        const cur = getMood(qid);
+        const next = (cur === m) ? '' : m;
+        setMood(qid, next);
+        btn.parentElement.querySelectorAll('.mood-chip').forEach(x => x.classList.toggle('selected', x.dataset.mood === next));
+      });
+    });
+
+    const prevBtn = document.getElementById('prev-cat-btn');
+    const nextBtn = document.getElementById('next-cat-btn');
+    prevBtn.textContent = currentCatIdx === 0 ? '← 첫 화면' : '← 이전 영역';
+    nextBtn.textContent = currentCatIdx === CATEGORIES.length - 1 ? '결과 리포트 보기 →' : '다음 영역 →';
+    updateProgress();
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function analyzeData(){
+    const answered = QUESTIONS.map(q => ({...q, answer: getAnswer(q.id).trim(), mood: getMood(q.id)})).filter(q => q.answer);
+    const totalChars = answered.reduce((acc, x) => acc + x.answer.length, 0);
+    const fullText = answered.map(x => x.answer).join(' ');
+
+    // Mood counts
+    const moodCounts = {};
+    QUESTIONS.forEach(q => {
+      const m = getMood(q.id);
+      if(m) moodCounts[m] = (moodCounts[m] || 0) + 1;
+    });
+    const sortedMoods = Object.entries(moodCounts).sort((a,b) => b[1] - a[1]);
+
+    // Keyword counts
+    const kwStats = KEYWORDS.map(k => {
+      const found = [];
+      let count = 0;
+      k.words.forEach(w => {
+        const re = new RegExp(w, 'g');
+        const matches = fullText.match(re);
+        if(matches){
+          count += matches.length;
+          found.push(w);
+        }
+      });
+      return {...k, count, found};
+    }).sort((a,b) => b.count - a.count);
+
+    return {answered, totalChars, sortedMoods, kwStats};
+  }
+
+  function renderResult(){
+    const {answered, totalChars, sortedMoods, kwStats} = analyzeData();
+    document.getElementById('stat-count').textContent = `${answered.length}/42`;
+    document.getElementById('stat-chars').textContent = `${totalChars.toLocaleString()}자`;
+    document.getElementById('stat-mood').textContent = sortedMoods.length ? sortedMoods[0][0] : '-';
+    document.getElementById('res-subtitle').textContent = answered.length === 0
+      ? '아직 작성된 문장이 없어요. 먼저 편한 영역부터 한두 문장 적어 보세요.'
+      : answered.length === 42
+        ? '42문항을 모두 정성껏 채워 주셨어요. 오늘의 마음을 찬찬히 읽어 보세요.'
+        : `현재 ${answered.length}문항을 작성하셨어요. 남은 문항은 언제든 이어서 채울 수 있습니다.`;
+
+    // Category balance
+    document.getElementById('cat-dist').innerHTML = CATEGORIES.map(c => {
+      const cnt = catAnswered(c.id);
+      const pct = Math.round((cnt / 7) * 100);
+      return `<div class="dist-row">
+        <div class="dist-head"><span>${c.name}</span><span>${cnt}/7 (${pct}%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+
+    // Keywords
+    const activeKw = kwStats.filter(k => k.count > 0);
+    const kwEl = document.getElementById('keyword-analysis');
+    if(!activeKw.length){
+      kwEl.innerHTML = `<p style="margin:0;color:var(--muted);font-size:14px;">문장을 몇 줄 더 작성하면 자주 등장한 마음 키워드와 결을 자동으로 찾아 드려요.</p>`;
+    } else {
+      kwEl.innerHTML = activeKw.slice(0, 4).map(k => `
+        <div class="kw-card">
+          <div class="kw-top"><span class="kw-name">${k.name}</span><span class="kw-score">${k.count}회 언급</span></div>
+          <p class="kw-desc">${k.desc}</p>
+          <div class="kw-words">찾은 단어: ${k.found.join(', ')}</div>
+        </div>
+      `).join('');
+    }
+
+    // Mood tags
+    const moodEl = document.getElementById('mood-analysis');
+    if(!sortedMoods.length){
+      moodEl.innerHTML = `<span style="color:var(--muted);font-size:14px;">각 문항 아래에서 감정 태그를 눌러 주시면 분포가 표시돼요.</span>`;
+    } else {
+      moodEl.innerHTML = sortedMoods.map(([m, c]) => `<span class="mood-stat">${m} · ${c}</span>`).join('');
+    }
+
+    // Reflections per category
+    const refEl = document.getElementById('reflection-list');
+    const refHtml = CATEGORIES.map(c => {
+      const items = answered.filter(x => x.cat === c.id);
+      if(!items.length) return '';
+      // Pick longest meaningful sentence as representative
+      const rep = items.reduce((best, cur) => cur.answer.length > best.answer.length ? cur : best, items[0]);
+      return `
+        <div class="reflection-item">
+          <div class="ref-cat">${c.name}</div>
+          <p class="ref-quote">"${escapeHtml(rep.prompt)} ${escapeHtml(rep.answer)}"</p>
+          <p class="ref-comment">성찰 질문: ${REFLECT_TIPS[c.id]}</p>
+        </div>
+      `;
+    }).join('');
+    refEl.innerHTML = refHtml || `<p style="margin:0;color:var(--muted);font-size:14px;">작성한 문장이 생기면 영역별 대표 문장과 성찰 질문을 모아 보여 드립니다.</p>`;
+
+    // All answers accordion
+    document.getElementById('all-answers').innerHTML = CATEGORIES.map(c => {
+      const qs = QUESTIONS.filter(q => q.cat === c.id);
+      const cnt = catAnswered(c.id);
+      const body = qs.map(q => {
+        const a = getAnswer(q.id).trim();
+        const m = getMood(q.id);
+        return `<div class="ans-line">
+          <div class="q">${q.id}. ${q.prompt}${m ? ` · [${m}]` : ''}</div>
+          <div class="a">${a ? escapeHtml(a) : '<span style="color:#ADA194;font-weight:400;">(미작성)</span>'}</div>
+        </div>`;
+      }).join('');
+      return `<details ${cnt > 0 && c.id === CATEGORIES[0].id ? 'open' : ''}>
+        <summary><span>${c.name}</span><span style="color:var(--muted);font-size:13px;">${cnt}/7 작성</span></summary>
+        ${body}
+      </details>`;
+    }).join('');
+  }
+
+  function buildReportText(){
+    const {answered, totalChars, sortedMoods, kwStats} = analyzeData();
+    const today = new Date();
+    const dateStr = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
+    const lines = [
+      `[마음 문장완성검사 (SCT 42) 결과 리포트]`,
+      `작성일: ${dateStr} | 작성: ${answered.length}/42문항 (${totalChars}자)`
+    ];
+    if(sortedMoods.length) lines.push(`주요 감정: ${sortedMoods.slice(0,3).map(([m,c]) => `${m}(${c})`).join(', ')}`);
+    const topKw = kwStats.filter(k => k.count > 0).slice(0,3);
+    if(topKw.length) lines.push(`마음 키워드: ${topKw.map(k => `${k.name}(${k.count})`).join(', ')}`);
+    lines.push('');
+    CATEGORIES.forEach(c => {
+      const qs = QUESTIONS.filter(q => q.cat === c.id && getAnswer(q.id).trim());
+      if(!qs.length) return;
+      lines.push(`■ ${c.name}`);
+      qs.forEach(q => {
+        const m = getMood(q.id);
+        lines.push(`- ${q.prompt} ${getAnswer(q.id).trim()}${m ? ` [${m}]` : ''}`);
+      });
+      lines.push('');
+    });
+    return lines.join('\n').trim();
+  }
+
+  async function saveResultCard(){
+    const msg = document.getElementById('save-msg');
+    msg.textContent = '결과 카드를 만들고 있어요...';
+    try{
+      const {answered, totalChars, sortedMoods, kwStats} = analyzeData();
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      // Warm cream background
+      ctx.fillStyle = '#FBF8F1';
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Load hero image
+      const img = new Image();
+      img.src = 'hero-sct.png';
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; });
+
+      // Rounded top watercolor image
+      const pad = 64, iw = 1080 - pad*2, ih = 500;
+      ctx.save();
+      roundRect(ctx, pad, 64, iw, ih, 36);
+      ctx.clip();
+      const scale = Math.max(iw / img.width, ih / img.height);
+      const sw = img.width * scale, sh = img.height * scale;
+      ctx.drawImage(img, pad + (iw - sw)/2, 64 + (ih - sh)/2, sw, sh);
+      ctx.restore();
+
+      // Title
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}년 ${today.getMonth()+1}월 ${today.getDate()}일`;
+      ctx.fillStyle = '#556B49';
+      ctx.font = '700 28px Pretendard, sans-serif';
+      ctx.fillText(dateStr, pad, 628);
+
+      ctx.fillStyle = '#2F2A24';
+      ctx.font = '700 48px Hahmlet, serif';
+      ctx.fillText('마음 문장완성검사 리포트', pad, 692);
+
+      // Summary pills
+      ctx.fillStyle = '#EDF2E8';
+      roundRect(ctx, pad, 732, iw, 96, 22);
+      ctx.fill();
+      ctx.fillStyle = '#3F5235';
+      ctx.font = '700 28px Pretendard, sans-serif';
+      const topMood = sortedMoods.length ? sortedMoods[0][0] : '기록 중';
+      const topKw = kwStats.filter(k => k.count > 0)[0];
+      ctx.fillText(`작성 ${answered.length}/42문항   ·   ${totalChars}자   ·   주요 마음: ${topMood}`, pad + 32, 790);
+
+      // Favorite quote (prioritize Q42, else longest answered)
+      const q42 = getAnswer(42).trim();
+      let quoteText = q42 ? `지금 이 순간, 나 자신에게 해 주고 싶은 말은 ${q42}` : '';
+      if(!quoteText && answered.length){
+        const best = answered.reduce((b, c) => c.answer.length > b.answer.length ? c : b, answered[0]);
+        quoteText = `${best.prompt} ${best.answer}`;
+      }
+      if(!quoteText) quoteText = '떠오르는 첫 마음으로 나의 이야기를 한 줄씩 기록해 보세요.';
+
+      ctx.fillStyle = '#FFFDF8';
+      ctx.strokeStyle = '#E6DEC9';
+      ctx.lineWidth = 3;
+      roundRect(ctx, pad, 864, iw, 286, 28);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#C67B5C';
+      ctx.font = '700 24px Pretendard, sans-serif';
+      ctx.fillText('오늘 나의 대표 문장', pad + 40, 922);
+
+      ctx.fillStyle = '#2F2A24';
+      ctx.font = '600 32px Hahmlet, serif';
+      wrapText(ctx, `"${quoteText}"`, pad + 40, 982, iw - 80, 48, 3);
+
+      // Keyword footer note
+      if(topKw){
+        ctx.fillStyle = '#6E6358';
+        ctx.font = '600 26px Pretendard, sans-serif';
+        ctx.fillText(`가장 자주 비친 마음 결: ${topKw.name}`, pad, 1218);
+      }
+      ctx.fillStyle = '#94887C';
+      ctx.font = '500 22px Pretendard, sans-serif';
+      ctx.fillText('마음 문장완성검사 (SCT 42) · 자기성찰 기록 카드', pad, 1272);
+
+      // 공유 주소
+      ctx.fillStyle = '#B0A69A';
+      ctx.font = '500 20px Pretendard, sans-serif';
+      ctx.fillText('ansyri3.github.io/sentence-completion-test', pad, 1312);
+
+      const url = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `마음문장완성검사-${today.getFullYear()}${String(today.getMonth()+1).padStart(2,'0')}${String(today.getDate()).padStart(2,'0')}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      msg.textContent = '결과 그림 카드를 저장했어요!';
+    }catch(e){
+      msg.textContent = '이미지 저장을 완료하지 못했어요. 텍스트 복사를 이용해 주세요.';
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.lineTo(x+w-r, y);
+    ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+    ctx.lineTo(x+w, y+h-r);
+    ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+    ctx.lineTo(x+r, y+h);
+    ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+    ctx.lineTo(x, y+r);
+    ctx.quadraticCurveTo(x, y, x+r, y);
+    ctx.closePath();
+  }
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines){
+    let line = '', count = 0;
+    for(let i = 0; i < text.length; i++){
+      const test = line + text[i];
+      if(ctx.measureText(test).width > maxWidth && line.length > 0){
+        count++;
+        if(count === maxLines){
+          ctx.fillText(line.slice(0, -1) + '…', x, y);
+          return;
+        }
+        ctx.fillText(line, x, y);
+        line = text[i];
+        y += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    if(line) ctx.fillText(line, x, y);
+  }
+
+  // Event bindings
+  document.getElementById('home-btn').addEventListener('click', () => showView('start'));
+  document.getElementById('hero-link-btn').addEventListener('click', () => { tryMusic(); showView('quiz'); });
+  document.getElementById('start-btn').addEventListener('click', () => { tryMusic(); showView('quiz'); });
+  document.getElementById('resume-result-btn').addEventListener('click', () => { tryMusic(); showView('result'); });
+  document.getElementById('top-result-btn').addEventListener('click', () => { tryMusic(); showView('result'); });
+  document.getElementById('back-to-quiz-btn').addEventListener('click', () => showView('quiz'));
+
+  document.getElementById('prev-cat-btn').addEventListener('click', () => {
+    if(currentCatIdx === 0) showView('start');
+    else { currentCatIdx--; renderQuiz(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+  document.getElementById('next-cat-btn').addEventListener('click', () => {
+    if(currentCatIdx === CATEGORIES.length - 1) showView('result');
+    else { currentCatIdx++; renderQuiz(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+
+  document.getElementById('save-card-btn').addEventListener('click', saveResultCard);
+  document.getElementById('copy-report-btn').addEventListener('click', () => {
+    const text = buildReportText();
+    const msg = document.getElementById('save-msg');
+    const box = document.getElementById('copy-box');
+    box.value = text;
+    box.classList.remove('hidden');
+    box.focus();
+    box.select();
+    let copied = false;
+    try{ copied = document.execCommand('copy'); }catch(e){}
+    msg.textContent = copied
+      ? '결과 리포트를 복사했어요! 안 되면 아래 칸을 길게 눌러 복사하세요.'
+      : '아래 칸을 길게 눌러 전체 선택 후 복사해 주세요!';
+  });
+
+  const resetConfirm = document.getElementById('reset-confirm');
+  document.getElementById('ask-reset-btn').addEventListener('click', () => resetConfirm.classList.remove('hidden'));
+  document.getElementById('cancel-reset-btn').addEventListener('click', () => resetConfirm.classList.add('hidden'));
+  document.getElementById('do-reset-btn').addEventListener('click', () => {
+    QUESTIONS.forEach(q => {
+      try{ localStorage.removeItem('sct:q' + q.id); localStorage.removeItem('sct:m' + q.id); }catch(e){}
+    });
+    resetConfirm.classList.add('hidden');
+    currentCatIdx = 0;
+    showView('start');
+  });
+
+  updateMusicBtn();
+  refreshStartButtons();
+})();
+</script>
+</body>
+</html>
